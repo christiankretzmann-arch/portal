@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>E&V Shop World | Engel & Völkers</title>
+<style>
+:root{
+  --red:#C41E3A;
+  --dark:#1a1a1a;
+  --mid:#e0e0e0;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"Segoe UI",Arial,sans-serif;background:#f0f0f0;color:#222;min-height:100vh;display:flex;flex-direction:column;}
+
+/* ── LOGIN ── */
+#loginScreen{
+  position:fixed;inset:0;
+  background:linear-gradient(135deg,#1a1a1a 0%,#2d0a12 100%);
+  display:flex;align-items:center;justify-content:center;
+  z-index:1000;
+}
+.login-box{
+  background:#fff;border-radius:16px;
+  padding:44px 40px;width:100%;max-width:400px;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  text-align:center;
+}
+.login-ev{
+  width:56px;height:56px;background:var(--red);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:900;font-size:1.15rem;letter-spacing:-1px;
+  margin:0 auto 12px;
+}
+.login-brand{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#aaa;margin-bottom:4px;}
+.login-title{font-size:1.5rem;font-weight:800;color:var(--dark);margin-bottom:4px;}
+.login-sub{font-size:.8rem;color:#bbb;margin-bottom:32px;}
+.lfield{display:flex;flex-direction:column;gap:6px;text-align:left;margin-bottom:14px;}
+.lfield label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:#777;}
+.lfield input,.lfield select{
+  border:2px solid var(--mid);border-radius:8px;
+  padding:11px 14px;font-size:.95rem;color:#222;background:#fafafa;
+  transition:border-color .2s;width:100%;
+}
+.lfield input:focus,.lfield select:focus{outline:none;border-color:var(--red);background:#fff;}
+.login-btn{
+  width:100%;padding:13px;
+  background:var(--red);color:#fff;
+  border:none;border-radius:8px;
+  font-size:1rem;font-weight:700;cursor:pointer;
+  margin-top:6px;transition:background .2s;
+}
+.login-btn:hover{background:#a01830;}
+.login-footer{font-size:.7rem;color:#ddd;margin-top:18px;}
+
+/* ── HEADER ── */
+header{
+  background:#fff;border-bottom:3px solid var(--red);
+  padding:0 32px;height:62px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+  position:sticky;top:0;z-index:100;
+}
+.hlogo{display:flex;align-items:center;gap:12px;}
+.hlogo-ev{
+  width:38px;height:38px;background:var(--red);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:900;font-size:.9rem;letter-spacing:-1px;flex-shrink:0;
+}
+.hlogo-name{font-size:1rem;font-weight:800;color:var(--dark);}
+.hlogo-sub{font-size:.68rem;color:#aaa;margin-top:1px;}
+.hright{display:flex;align-items:center;gap:14px;}
+.hdate{font-size:.75rem;color:#bbb;}
+.havatar{
+  width:34px;height:34px;border-radius:50%;
+  background:var(--red);color:#fff;
+  font-weight:700;font-size:.8rem;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.hname{font-size:.82rem;font-weight:600;color:#444;}
+.hrole{font-size:.68rem;color:#aaa;}
+.logout-btn{
+  background:none;border:1.5px solid var(--mid);border-radius:6px;
+  padding:5px 12px;font-size:.75rem;font-weight:600;color:#888;
+  cursor:pointer;transition:all .2s;
+}
+.logout-btn:hover{border-color:var(--red);color:var(--red);}
+
+/* ── MAIN ── */
+main{flex:1;max-width:960px;width:100%;margin:36px auto;padding:0 20px;}
+
+/* ── WELCOME ── */
+.welcome{
+  background:#fff;border-radius:var(--r);
+  padding:22px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 2px 10px rgba(0,0,0,.06);
+  margin-bottom:28px;
+  border-left:5px solid var(--red);
+}
+.welcome h2{font-size:1.15rem;font-weight:800;color:var(--dark);}
+.welcome p{font-size:.8rem;color:#999;margin-top:3px;}
+.welcome-date{font-size:.75rem;color:#bbb;text-align:right;line-height:1.8;}
+
+/* ── SECTION LABEL ── */
+.section-label{
+  font-size:.68rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:1.5px;color:#bbb;margin-bottom:14px;
+}
+
+/* ── APP GRID ── */
+.app-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:16px;
+  margin-bottom:36px;
+}
+
+/* ── APP CARD ── */
+.app-card{
+  background:#fff;border-radius:var(--r);
+  padding:26px 20px 22px;
+  box-shadow:0 2px 12px rgba(0,0,0,.07);
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+  text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;gap:10px;
+  border-top:4px solid var(--mid);
+  position:relative;overflow:hidden;
+}
+.app-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,.13);}
+.app-card.live{border-top-color:var(--red);}
+.app-card.live-blue{border-top-color:#2563eb;}
+.app-card.soon{opacity:.6;cursor:not-allowed;}
+.app-card.soon:hover{transform:none;box-shadow:0 2px 12px rgba(0,0,0,.07);}
+.card-badge{
+  position:absolute;top:12px;right:12px;
+  font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+  padding:3px 8px;border-radius:20px;
+}
+.badge-live{background:#dcfce7;color:#16a34a;}
+.badge-soon{background:#f3f4f6;color:#9ca3af;}
+.card-icon{font-size:2rem;line-height:1;}
+.card-title{font-size:.98rem;font-weight:800;color:var(--dark);}
+.card-desc{font-size:.76rem;color:#999;line-height:1.55;}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;color:#ccc;font-size:.7rem;
+  padding:18px;border-top:1px solid #e8e8e8;background:#fff;
+}
+footer span{color:var(--red);font-weight:700;}
+
+@media(max-width:600px){
+  header{padding:0 16px;}
+  main{padding:0 12px;margin-top:20px;}
+  .welcome{padding:16px;flex-direction:column;align-items:flex-start;gap:6px;}
+  .app-grid{grid-template-columns:repeat(2,1fr);}
+  .hdate,.hrole{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-ev">E&amp;V</div>
+    <div class="login-brand">Engel &amp; Völkers</div>
+    <div class="login-title">Shop World</div>
+    <div class="login-sub">Mittleres Ruhrgebiet · Mitarbeiterportal</div>
+
+    <div class="lfield">
+      <label>Vollständiger Name</label>
+      <input type="text" id="loginName" placeholder="Max Mustermann" autocomplete="name"/>
+    </div>
+    <div class="lfield">
+      <label>Meine Rolle</label>
+      <select id="loginRole">
+        <option value="">– Bitte auswählen –</option>
+        <option value="Immobilienberater/in">Immobilienberater/in</option>
+        <option value="Back-Office">Back-Office</option>
+        <option value="HR">HR</option>
+        <option value="Geschäftsführung">Geschäftsführung</option>
+      </select>
+    </div>
+
+    <button class="login-btn" onclick="doLogin()">Anmelden →</button>
+    <div class="login-footer">Nur für autorisierte Mitarbeiter · Engel &amp; Völkers Mittleres Ruhrgebiet</div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="hlogo">
+    <div class="hlogo-ev">E&amp;V</div>
+    <div>
+      <div class="hlogo-name">E&amp;V Shop World</div>
+      <div class="hlogo-sub">Engel &amp; Völkers · Mittleres Ruhrgebiet</div>
+    </div>
+  </div>
+  <div class="hright">
+    <div class="hdate" id="headerDate"></div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="havatar" id="headerAvatar">–</div>
+      <div>
+        <div class="hname" id="headerName">–</div>
+        <div class="hrole" id="headerRole">–</div>
+      </div>
+    </div>
+    <button class="logout-btn" onclick="doLogout()">Abmelden</button>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main>
+
+  <!-- Welcome -->
+  <div class="welcome">
+    <div>
+      <h2>Guten Tag, <span id="welcomeName">–</span>! 👋</h2>
+      <p>Willkommen im Engel &amp; Völkers Mitarbeiterportal.</p>
+    </div>
+    <div class="welcome-date" id="welcomeDate"></div>
+  </div>
+
+  <!-- Apps -->
+  <div class="section-label">Meine Apps &amp; Tools</div>
+  <div class="app-grid">
+
+    <!-- Umsatzplanung LIVE -->
+    <a class="app-card live" href="https://christiankretzmann-arch.github.io/Umsatzrechner/" target="_blank">
+      <span class="card-badge badge-live">Live</span>
+      <div class="card-icon">💰</div>
+      <div class="card-title">Umsatzplanung</div>
+      <div class="card-desc">Gehalts- &amp; Provisionsrechner für Fast Track und Club 500. Jahresaufstellung auf Knopfdruck.</div>
+    </a>
+
+    <!-- Social Media Manager LIVE -->
+    <a class="app-card live-blue" href="https://christiankretzmann-arch.github.io/socialmedia/" target="_blank">
+      <span class="card-badge badge-live">Live</span>
+      <div class="card-icon">📲</div>
+      <div class="card-title">Social Media Manager</div>
+      <div class="card-desc">Content-Anfragen schnell und strukturiert ans Social-Media-Team übermitteln.</div>
+    </a>
+
+    <!-- Finanzierungsmanager SOON -->
+    <div class="app-card soon" onclick="comingSoon('Finanzierungsmanager')">
+      <span class="card-badge badge-soon">Demnächst</span>
+      <div class="card-icon">🏦</div>
+      <div class="card-title">Finanzierungsmanager</div>
+      <div class="card-desc">Finanzierungsoptionen kalkulieren und Kundenanfragen strukturiert vorbereiten.</div>
+    </div>
+
+    <!-- Feedback SOON -->
+    <div class="app-card soon" onclick="comingSoon('Feedback')">
+      <span class="card-badge badge-soon">Demnächst</span>
+      <div class="card-icon">💬</div>
+      <div class="card-title">Feedback</div>
+      <div class="card-desc">Ideen, Anregungen und Rückmeldungen direkt ans Team oder die Geschäftsführung.</div>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  <span>Engel &amp; Völkers</span> · Mittleres Ruhrgebiet · E&amp;V Shop World · Nur für autorisierte Mitarbeiter
+</footer>
+
+<script>
+function doLogin(){
+  const name = document.getElementById('loginName').value.trim();
+  const role = document.getElementById('loginRole').value;
+  if(!name){ alert('Bitte deinen vollständigen Namen eingeben.'); return; }
+  if(!role){ alert('Bitte eine Rolle auswählen.'); return; }
+
+  document.getElementById('loginScreen').style.display = 'none';
+
+  // Header
+  const initials = name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  document.getElementById('headerAvatar').textContent = initials;
+  document.getElementById('headerName').textContent = name;
+  document.getElementById('headerRole').textContent = role;
+
+  // Welcome
+  document.getElementById('welcomeName').textContent = name.split(' ')[0];
+
+  // Date
+  const now = new Date();
+  const opts = {weekday:'long', year:'numeric', month:'long', day:'numeric'};
+  const dateStr = now.toLocaleDateString('de-DE', opts);
+  document.getElementById('headerDate').textContent = dateStr;
+  document.getElementById('welcomeDate').innerHTML = dateStr + '<br><strong style="color:#555;">' + role + '</strong>';
+}
+
+function doLogout(){
+  if(confirm('Möchtest du dich wirklich abmelden?')){
+    document.getElementById('loginName').value = '';
+    document.getElementById('loginRole').value = '';
+    document.getElementById('loginScreen').style.display = 'flex';
+  }
+}
+
+function comingSoon(name){
+  alert('⏳ „' + name + '" ist aktuell noch in Entwicklung und wird in Kürze verfügbar sein.');
+}
+</script>
+</body>
+</html>
